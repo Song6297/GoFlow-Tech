@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="GoFlow Tech - Real-Time Traffic Problem Solver">
+    <meta name="theme-color" content="#003366">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="GoFlow">
+    <title>GoFlow Tech - Real-Time Traffic Assistant</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+    <!-- Desktop Sidebar Navigation -->
+    <aside class="desktop-sidebar" id="desktopSidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <i class="fas fa-traffic-light"></i>
+                <span>GoFlow</span>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#home" class="sidebar-link active" data-section="home">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+            <a href="#report" class="sidebar-link" data-section="report">
+                <i class="fas fa-plus-circle"></i>
+                <span>Report Issue</span>
+            </a>
+            <a href="#check-route" class="sidebar-link" data-section="check-route">
+                <i class="fas fa-search-location"></i>
+                <span>Check Route</span>
+            </a>
+            <a href="#live-feed" class="sidebar-link" data-section="live-feed">
+                <i class="fas fa-stream"></i>
+                <span>Live Feed</span>
+            </a>
+            <a href="#btp-rules" class="sidebar-link" data-section="btp-rules">
+                <i class="fas fa-gavel"></i>
+                <span>BTP Rules</span>
+            </a>
+            <a href="#how-it-works" class="sidebar-link" data-section="how-it-works">
+                <i class="fas fa-info-circle"></i>
+                <span>How It Works</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <p>&copy; 2025 GoFlow Tech</p>
+        </div>
+    </aside>
+
+    <!-- Top Navigation Bar (Mobile) -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-wrapper">
+            <div class="logo">
+                <i class="fas fa-traffic-light"></i>
+                <span>GoFlow Tech</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Wrapper -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="hero-overlay"></div>
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-icon">
+                        <i class="fas fa-traffic-light"></i>
+                    </div>
+                    <h1 class="hero-title">Real-Time Traffic Problem Solver</h1>
+                    <p class="hero-subtitle">Report incidents, check routes, and get live traffic updates for Bengaluru</p>
+                    <div class="hero-buttons">
+                        <a href="#report" class="cta-button">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            Report Issue
+                        </a>
+                        <a href="#check-route" class="cta-button-secondary">
+                            <i class="fas fa-map-marked-alt"></i>
+                            Check Route
+                        </a>
+                    </div>
+                    <div class="live-stats">
+                        <div class="stat-box">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <div class="stat-value" id="totalIncidents">0</div>
+                            <div class="stat-label">Active Incidents</div>
+                        </div>
+                        <div class="stat-box">
+                            <i class="fas fa-check-circle"></i>
+                            <div class="stat-value" id="resolvedToday">0</div>
+                            <div class="stat-label">Resolved Today</div>
+                        </div>
+                        <div class="stat-box">
+                            <i class="fas fa-users"></i>
+                            <div class="stat-value" id="activeUsers">0</div>
+                            <div class="stat-label">Active Users</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Report Incident Section -->
+        <section class="report-section" id="report">
+            <div class="container">
+                <div class="section-header">
+                    <i class="fas fa-file-alt section-icon"></i>
+                    <h2 class="section-title">Report Traffic Incident</h2>
+                    <p class="section-subtitle">Help your community by reporting traffic issues in real-time</p>
+                </div>
+                
+                <div class="app-wrapper">
+                    <form class="report-form" id="reportForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="reporterName"><i class="fas fa-user"></i> Your Name *</label>
+                                <input type="text" id="reporterName" name="reporterName" placeholder="Enter your name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="reporterType"><i class="fas fa-id-badge"></i> You are a *</label>
+                                <select id="reporterType" name="reporterType" required>
+                                    <option value="">Select...</option>
+                                    <option value="Student">Student</option>
+                                    <option value="Working Professional">Working Professional</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="reporterEmail"><i class="fas fa-envelope"></i> Email (for notifications) *</label>
+                                <input type="email" id="reporterEmail" name="reporterEmail" placeholder="your.email@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactNumber"><i class="fas fa-phone"></i> Contact Number</label>
+                                <input type="tel" id="contactNumber" name="contactNumber" placeholder="Your contact number">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="incidentType"><i class="fas fa-exclamation-triangle"></i> Incident Type *</label>
+                                <select id="incidentType" name="incidentType" required>
+                                    <option value="">Select incident type...</option>
+                                    <option value="Accident">🚗 Accident</option>
+                                    <option value="Heavy Traffic">🚦 Heavy Traffic</option>
+                                    <option value="Road Closure">🚧 Road Closure</option>
+                                    <option value="Construction">👷 Construction Work</option>
+                                    <option value="Vehicle Breakdown">🔧 Vehicle Breakdown</option>
+                                    <option value="Weather Issue">🌧️ Weather Issue</option>
+                                    <option value="Other">📍 Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="severity"><i class="fas fa-signal"></i> Severity Level *</label>
+                                <select id="severity" name="severity" required>
+                                    <option value="">Select severity...</option>
+                                    <option value="Low">🟢 Low - Minor delay</option>
+                                    <option value="Medium">🟡 Medium - Moderate delay</option>
+                                    <option value="High">🔴 High - Major delay</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="location"><i class="fas fa-map-marker-alt"></i> Location *</label>
+                            <input type="text" id="location" name="location" placeholder="e.g., MG Road near City Mall, Bengaluru" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="description"><i class="fas fa-comment-alt"></i> Description *</label>
+                            <textarea id="description" name="description" rows="4" placeholder="Describe the incident and its impact..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="submit-button" id="submitReport">
+                            <i class="fas fa-paper-plane"></i> Submit Report
+                        </button>
+                    </form>
+
+                    <div class="success-message" id="successMessage" style="display: none;">
+                        <i class="fas fa-check-circle"></i>
+                        <h3>Report Submitted Successfully!</h3>
+                        <p>Thank you for helping the community. Your report has been recorded and you'll receive a confirmation email shortly.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Check Route Section with Google Maps -->
+        <section class="check-route-section" id="check-route">
+            <div class="container">
+                <div class="section-header">
+                    <i class="fas fa-route section-icon"></i>
+                    <h2 class="section-title">Check Route Status</h2>
+                    <p class="section-subtitle">Check real-time traffic and reported incidents on your route</p>
+                </div>
+                
+                <div class="route-checker">
+                    <div class="route-form-wrapper">
+                        <div class="route-form">
+                            <div class="form-group">
+                                <label for="routeLocation"><i class="fas fa-map-marker-alt"></i> Enter Location/Route</label>
+                                <input type="text" id="routeLocation" placeholder="e.g., MG Road, Bengaluru">
+                            </div>
+                            <button class="check-button" id="checkRouteBtn">
+                                <i class="fas fa-search"></i> Check Route
+                            </button>
+                        </div>
+                        
+                        <!-- Google Maps Container -->
+                        <div class="map-container">
+                            <div id="map" style="width: 100%; height: 400px; border-radius: var(--border-radius-lg);"></div>
+                            <div class="map-legend">
+                                <div class="legend-item">
+                                    <span class="legend-color" style="background: #4CAF50;"></span>
+                                    <span>Light Traffic</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color" style="background: #FFC107;"></span>
+                                    <span>Moderate Traffic</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="legend-color" style="background: #F44336;"></span>
+                                    <span>Heavy Traffic</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="route-results" id="routeResults">
+                        <div class="loading" id="routeLoading" style="display: none;">
+                            <i class="fas fa-spinner fa-spin"></i> Checking route...
+                        </div>
+                        <div id="routeResultsContent"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Live Feed Section -->
+        <section class="live-feed-section" id="live-feed">
+            <div class="container">
+                <div class="section-header">
+                    <i class="fas fa-rss section-icon"></i>
+                    <h2 class="section-title">Live Traffic Feed</h2>
+                    <p class="section-subtitle">Real-time updates from the community</p>
+                </div>
+                
+                <div class="feed-controls">
+                    <button class="filter-btn active" data-filter="all">
+                        <i class="fas fa-th"></i> All
+                    </button>
+                    <button class="filter-btn" data-filter="Accident">
+                        <i class="fas fa-car-crash"></i> Accidents
+                    </button>
+                    <button class="filter-btn" data-filter="Heavy Traffic">
+                        <i class="fas fa-traffic-light"></i> Heavy Traffic
+                    </button>
+                    <button class="filter-btn" data-filter="Road Closure">
+                        <i class="fas fa-road"></i> Road Closures
+                    </button>
+                    <button class="refresh-btn" id="refreshFeed">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                </div>
+
+                <div class="incidents-grid" id="incidentsGrid">
+                    <div class="loading-feed">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p>Loading live feed...</p>
+                    </div>
+                </div>
+
+                <div class="no-incidents" id="noIncidents" style="display: none;">
+                    <i class="fas fa-check-circle"></i>
+                    <p>No active incidents reported. Roads are clear! 🎉</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- BTP Rules and Regulations Section -->
+        <section class="btp-rules-section" id="btp-rules">
+            <div class="container">
+                <div class="section-header">
+                    <i class="fas fa-shield-alt section-icon"></i>
+                    <h2 class="section-title">Bengaluru Traffic Police - Rules & Awareness</h2>
+                    <p class="section-subtitle">Stay informed about traffic rules, fines, and safety guidelines</p>
+                </div>
+
+                <div class="btp-content">
+                    <!-- Emergency Contacts -->
+                    <div class="btp-card emergency-card">
+                        <div class="card-header">
+                            <i class="fas fa-phone-alt"></i>
+                            <h3>Emergency Contacts</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="contact-item">
+                                <i class="fas fa-ambulance"></i>
+                                <div>
+                                    <strong>Emergency Services</strong>
+                                    <a href="tel:112">112</a>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-traffic-light"></i>
+                                <div>
+                                    <strong>Traffic Police Control Room</strong>
+                                    <a href="tel:080-22868550">080-22868550</a>
+                                </div>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-hospital"></i>
+                                <div>
+                                    <strong>Ambulance</strong>
+                                    <a href="tel:108">108</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Traffic Fines -->
+                    <div class="btp-card fines-card">
+                        <div class="card-header">
+                            <i class="fas fa-rupee-sign"></i>
+                            <h3>Common Traffic Fines</h3>
+                        </div>
+                        <div class="card-body">
+                            <table class="fines-table">
+                                <thead>
+                                    <tr>
+                                        <th>Violation</th>
+                                        <th>Fine Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><i class="fas fa-motorcycle"></i> Riding without helmet</td>
+                                        <td>₹1,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td><i class="fas fa-car"></i> Driving without seatbelt</td>
+                                        <td>₹1,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td><i class="fas fa-mobile-alt"></i> Using mobile while driving</td>
+                                        <td>₹1,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td><i class="fas fa-traffic-light"></i> Jumping red light</td>
+                                        <td>₹1,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td><i class="fas fa-wine-bottle"></i> Drunk driving</td>
+                                        <td>₹10,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td><i class="fas fa-tachometer-alt"></i> Over-speeding</td>
+                                        <td>₹1,000 - ₹2,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td><i class="fas fa-id-card"></i> Driving without license</td>
+                                        <td>₹5,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td><i class="fas fa-file-alt"></i> No vehicle documents</td>
+                                        <td>₹500</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Safety Tips -->
+                    <div class="btp-card safety-card">
+                        <div class="card-header">
+                            <i class="fas fa-shield-alt"></i>
+                            <h3>Road Safety Tips</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="safety-tips-grid">
+                                <div class="safety-tip">
+                                    <i class="fas fa-hard-hat"></i>
+                                    <h4>Wear Helmet</h4>
+                                    <p>Always wear ISI marked helmet for two-wheelers</p>
+                                </div>
+                                <div class="safety-tip">
+                                    <i class="fas fa-user-shield"></i>
+                                    <h4>Seatbelt</h4>
+                                    <p>Mandatory for all passengers in four-wheelers</p>
+                                </div>
+                                <div class="safety-tip">
+                                    <i class="fas fa-ban"></i>
+                                    <h4>No Drunk Driving</h4>
+                                    <p>Zero tolerance for alcohol while driving</p>
+                                </div>
+                                <div class="safety-tip">
+                                    <i class="fas fa-tachometer-alt"></i>
+                                    <h4>Speed Limits</h4>
+                                    <p>Follow speed limits: 50 km/h in city, 80 km/h on highways</p>
+                                </div>
+                                <div class="safety-tip">
+                                    <i class="fas fa-mobile-alt"></i>
+                                    <h4>No Phone Usage</h4>
+                                    <p>Use hands-free devices or pull over to use phone</p>
+                                </div>
+                                <div class="safety-tip">
+                                    <i class="fas fa-id-card"></i>
+                                    <h4>Valid Documents</h4>
+                                    <p>Carry DL, RC, Insurance, and PUC certificates</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Important Links -->
+                    <div class="btp-card links-card">
+                        <div class="card-header">
+                            <i class="fas fa-link"></i>
+                            <h3>Useful Links</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="links-grid">
+                                <a href="https://parivahan.gov.in/parivahan/" target="_blank" class="btp-link">
+                                    <i class="fas fa-external-link-alt"></i>
+                                    <span>Parivahan Portal</span>
+                                </a>
+                                <a href="https://echallan.parivahan.gov.in/index/accused-challan" target="_blank" class="btp-link">
+                                    <i class="fas fa-receipt"></i>
+                                    <span>Check E-Challan</span>
+                                </a>
+                                <a href="https://www.bengalurutrafficpolice.gov.in/" target="_blank" class="btp-link">
+                                    <i class="fas fa-globe"></i>
+                                    <span>BTP Official Website</span>
+                                </a>
+                                <a href="https://sarathi.parivahan.gov.in/sarathiservice/stateSelection.do" target="_blank" class="btp-link">
+                                    <i class="fas fa-id-card"></i>
+                                    <span>Driving License Services</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section class="how-it-works" id="how-it-works">
+            <div class="container">
+                <div class="section-header">
+                    <i class="fas fa-cogs section-icon"></i>
+                    <h2 class="section-title">How It Works</h2>
+                    <p class="section-subtitle">Simple steps to help your community</p>
+                </div>
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <h3>Report Incident</h3>
+                        <p>Spot a traffic issue? Report it instantly with details about location and severity.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <i class="fas fa-database"></i>
+                        <h3>Data Stored</h3>
+                        <p>Your report is saved to Google Sheets in real-time for community access.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <i class="fas fa-bell"></i>
+                        <h3>Email Notification</h3>
+                        <p>You receive a beautiful confirmation email with your report details.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-number">4</div>
+                        <i class="fas fa-route"></i>
+                        <h3>Smart Routing</h3>
+                        <p>Check routes before traveling to avoid reported incidents and save time.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h4>GoFlow Tech</h4>
+                        <p>Real-time traffic problem solving for Bengaluru students and professionals</p>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Quick Links</h4>
+                        <a href="#report">Report Issue</a>
+                        <a href="#check-route">Check Route</a>
+                        <a href="#live-feed">Live Feed</a>
+                        <a href="#btp-rules">BTP Rules</a>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Connect</h4>
+                        <div class="social-links">
+                            <a href="#" class="social-link" aria-label="Facebook">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="social-link" aria-label="Twitter">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="social-link" aria-label="LinkedIn">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2025 GoFlow Tech. All rights reserved. | In partnership with Bengaluru Traffic Police awareness initiative</p>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <!-- Bottom Navigation (Mobile Only) -->
+    <nav class="bottom-nav">
+        <a href="#home" class="bottom-nav-item active" data-section="home">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="#report" class="bottom-nav-item" data-section="report">
+            <i class="fas fa-plus-circle"></i>
+            <span>Report</span>
+        </a>
+        <a href="#check-route" class="bottom-nav-item" data-section="check-route">
+            <i class="fas fa-search-location"></i>
+            <span>Check</span>
+        </a>
+        <a href="#live-feed" class="bottom-nav-item" data-section="live-feed">
+            <i class="fas fa-stream"></i>
+            <span>Feed</span>
+        </a>
+    </nav>
+
+    <!-- Google Maps API -->
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCljaF0B0aj75_9qUb-LZgV31BeQzrOyqA"></script>
+    <script src="script.js"></script>
+</body>
+</html>
